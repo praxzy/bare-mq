@@ -4,6 +4,7 @@ version = "0.1.0-dev"
 edition = "2024"
 rust-version = "1.100.1"
 publish = false
+default-run = "bare-mq"
 description = "A bounded, deterministic MQTT broker engineering experiment"
 
 [lints.rust]
