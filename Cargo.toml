@@ -1,0 +1,13 @@
+[package]
+name = "bare-mq"
+version = "0.1.0-dev"
+edition = "2024"
+rust-version = "1.100.1"
+publish = false
+description = "A bounded, deterministic MQTT broker engineering experiment"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+overflow-checks = true
