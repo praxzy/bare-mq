@@ -76,8 +76,8 @@ impl Limits {
         if self.connections > MAX_CONNECTIONS {
             return Err(ConfigError("connections exceed the supported ceiling"));
         }
-        if self.packet_bytes > 268_435_460 {
-            return Err(ConfigError("packet bytes exceed MQTT's wire maximum"));
+        if !(2..=268_435_460).contains(&self.packet_bytes) {
+            return Err(ConfigError("packet bytes outside MQTT framing range"));
         }
         if u32::from(self.topic_bytes) > self.packet_bytes {
             return Err(ConfigError("topic bytes exceed packet budget"));
@@ -169,6 +169,11 @@ mod tests {
             },
             Limits {
                 packet_bytes: 268_435_461,
+                ..Limits::default()
+            },
+            Limits {
+                packet_bytes: 1,
+                topic_bytes: 1,
                 ..Limits::default()
             },
             Limits {
